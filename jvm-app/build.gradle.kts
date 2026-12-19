@@ -7,7 +7,9 @@ plugins {
 group = "dev.robch.bolo"
 version = "1.0-SNAPSHOT"
 kotlin {
-    jvmToolchain(libs.versions.jvmToolchain.get().toInt())
+    jvmToolchain {
+        languageVersion.set(JavaLanguageVersion.of(libs.versions.jvmToolchain.get()))
+    }
     compilerOptions {
         extraWarnings.set(true)
         jvmTarget = JvmTarget.fromTarget(libs.versions.jvmTarget.get())

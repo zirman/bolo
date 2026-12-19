@@ -8,7 +8,9 @@ plugins {
     alias(libs.plugins.metro)
 }
 kotlin {
-    jvmToolchain(libs.versions.jvmToolchain.get().toInt())
+    jvmToolchain {
+        languageVersion.set(JavaLanguageVersion.of(libs.versions.jvmToolchain.get()))
+    }
     compilerOptions {
         extraWarnings.set(true)
     }
