@@ -6,16 +6,11 @@ plugins {
 }
 group = "dev.robch.bolo"
 version = "1.0-SNAPSHOT"
-java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(21)
-    }
-    targetCompatibility = JavaVersion.VERSION_21
-}
 kotlin {
+    jvmToolchain(libs.versions.jvmToolchain.get().toInt())
     compilerOptions {
         extraWarnings.set(true)
-        jvmTarget = JvmTarget.JVM_21
+        jvmTarget = JvmTarget.fromTarget(libs.versions.jvmTarget.get())
     }
 }
 application {

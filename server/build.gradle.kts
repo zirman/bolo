@@ -1,7 +1,3 @@
-@file:OptIn(ExperimentalKotlinGradlePluginApi::class, ExperimentalWasmDsl::class)
-
-import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -10,19 +6,14 @@ plugins {
     alias(libs.plugins.kotlinxJsPlainObjects)
     alias(libs.plugins.metro)
 }
-java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(21)
-    }
-    targetCompatibility = JavaVersion.VERSION_21
-}
 kotlin {
+    jvmToolchain(libs.versions.jvmToolchain.get().toInt())
     compilerOptions {
         extraWarnings.set(true)
     }
     jvm {
         compilerOptions {
-            jvmTarget = JvmTarget.JVM_21
+            jvmTarget = JvmTarget.fromTarget(libs.versions.jvmTarget.get())
         }
     }
     sourceSets {
