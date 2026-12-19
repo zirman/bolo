@@ -94,7 +94,6 @@ class Bmap(
                 return pill
             }
         }
-
         return null
     }
 
@@ -104,7 +103,6 @@ class Bmap(
                 return base
             }
         }
-
         return null
     }
 
@@ -243,7 +241,6 @@ class NibbleReader(private val buffer: UByteArray) {
         if (nibbled) {
             check(readNibble() == 0)
         }
-
         check(offset == buffer.size)
     }
 }
@@ -267,23 +264,17 @@ class BmapReader(
         val bases = readMulti(nBases) { readBase() }
         val starts = readMulti(nStarts) { readStart() }
         bmap = Bmap(pills.toTypedArray(), bases.toTypedArray(), starts.toTypedArray())
-
         while (true) {
             val run = readRun()
-
             if (run.dataLength == 4 && run.row == 0xff && run.startCol == 0xff && run.endCol == 0xff) {
                 break
             }
-
             var col: Int = run.startCol
-
             while (col < run.endCol) {
                 val nib: Int = run.data.readNibble()
-
                 if (nib in 0..7) { // sequence of different terrain
                     val endCol: Int = col + nib + 1
                     check(endCol <= run.endCol)
-
                     while (col < endCol) {
                         bmap[col, run.row] = nibbleToTerrain(run.data.readNibble())
                         col++
@@ -292,21 +283,18 @@ class BmapReader(
                     val endCol: Int = col + nib - 6
                     check(endCol <= run.endCol)
                     val t: TerrainTile = nibbleToTerrain(run.data.readNibble())
-
                     while (col < endCol) {
                         bmap[col, run.row] = t
                         col++
                     }
                 }
             }
-
             run.data.finish()
         }
     }
 
     private fun matchString(string: String) {
         val bytes = string.encodeToByteArray()
-
         for (byte in bytes) {
             check(offset < buffer.size)
             check(byte == buffer[offset].toByte())
@@ -337,11 +325,9 @@ class BmapReader(
 
     private fun <T> readMulti(n: Int, read: () -> T): List<T> {
         val a: MutableList<T> = mutableListOf()
-
-        for (i in 1..n) {
+        for (_ in 1..n) {
             a.add(read())
         }
-
         return a
     }
 
