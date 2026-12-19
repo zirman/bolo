@@ -10,6 +10,8 @@ plugins {
 kotlin {
     jvmToolchain {
         languageVersion.set(JavaLanguageVersion.of(libs.versions.jvmToolchain.get()))
+        @Suppress("UnstableApiUsage")
+        vendor.set(JvmVendorSpec.JETBRAINS)
     }
     compilerOptions {
         extraWarnings.set(true)

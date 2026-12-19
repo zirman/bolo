@@ -58,19 +58,14 @@ Multiplayer tank strategy game from the 80s.
 * base replenishment
 * pillbox firing
 * tree growth
-* mine placement
+* drain resources in river
 * mine chain reaction
 * explosion sprites
 * crater flooding
 * tank destruction
-* tank sinking
 * super boom
-* respawning builder
 * ui
-* builder movement
-* reticule controls
 * fog of war
-* sound effects
 * tank collisions
 * chat communication
 * audio/video communication
