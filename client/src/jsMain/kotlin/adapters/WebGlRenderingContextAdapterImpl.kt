@@ -1,8 +1,8 @@
 package adapters
 
 import assert.assertNotNull
-import bmap.WORLD_HEIGHT
-import bmap.WORLD_WIDTH
+import bmap.MAP_HEIGHT
+import bmap.MAP_WIDTH
 import bmap.ind
 import client.ImageTileArray
 import client.SPRITE_SHEET_SRC
@@ -197,12 +197,12 @@ class WebGlRenderingContextAdapterImpl(
         setTextureParameters()
 
         // initialize origin to destination texture
-        val originToDestinationArray = Float32Array((WORLD_WIDTH * WORLD_HEIGHT) * 3)
+        val originToDestinationArray = Float32Array((MAP_WIDTH * MAP_HEIGHT) * 3)
 
-        for (y in 0..<WORLD_HEIGHT) {
-            for (x in 0..<WORLD_WIDTH) {
-                originToDestinationArray[(ind(x, y) * 3)] = -x.toFloat() / WORLD_WIDTH.toFloat()      // s offset
-                originToDestinationArray[(ind(x, y) * 3) + 1] = -y.toFloat() / WORLD_HEIGHT.toFloat() // t offset
+        for (y in 0..<MAP_HEIGHT) {
+            for (x in 0..<MAP_WIDTH) {
+                originToDestinationArray[(ind(x, y) * 3)] = -x.toFloat() / MAP_WIDTH.toFloat()      // s offset
+                originToDestinationArray[(ind(x, y) * 3) + 1] = -y.toFloat() / MAP_HEIGHT.toFloat() // t offset
             }
         }
 
@@ -212,8 +212,8 @@ class WebGlRenderingContextAdapterImpl(
             target = TEXTURE_2D,
             level = 0,
             internalformat = RGB,
-            width = WORLD_WIDTH,
-            height = WORLD_HEIGHT,
+            width = MAP_WIDTH,
+            height = MAP_HEIGHT,
             border = 0,
             format = RGB,
             type = FLOAT,
@@ -230,9 +230,9 @@ class WebGlRenderingContextAdapterImpl(
             ARRAY_BUFFER,
             float32ArrayOf(
                 0f, 0f,
-                WORLD_WIDTH.toFloat(), 0f,
-                WORLD_WIDTH.toFloat(), WORLD_HEIGHT.toFloat(),
-                0f, WORLD_HEIGHT.toFloat(),
+                MAP_WIDTH.toFloat(), 0f,
+                MAP_WIDTH.toFloat(), MAP_HEIGHT.toFloat(),
+                0f, MAP_HEIGHT.toFloat(),
             ),
             STATIC_DRAW,
         )
@@ -250,8 +250,8 @@ class WebGlRenderingContextAdapterImpl(
                 target = TEXTURE_2D,
                 level = 0,
                 internalformat = ALPHA,
-                width = WORLD_WIDTH,
-                height = WORLD_HEIGHT,
+                width = MAP_WIDTH,
+                height = MAP_HEIGHT,
                 border = 0,
                 format = ALPHA,
                 type = UNSIGNED_BYTE,
@@ -277,8 +277,8 @@ class WebGlRenderingContextAdapterImpl(
                 location = uScale,
                 transpose = false,
                 float32ArrayOf(
-                    (WORLD_WIDTH.toFloat() / TILE_SHEET_WIDTH.toFloat()), 0f,
-                    0f, (WORLD_HEIGHT.toFloat() / TILE_SHEET_HEIGHT.toFloat()),
+                    (MAP_WIDTH.toFloat() / TILE_SHEET_WIDTH.toFloat()), 0f,
+                    0f, (MAP_HEIGHT.toFloat() / TILE_SHEET_HEIGHT.toFloat()),
                 ),
             )
 
