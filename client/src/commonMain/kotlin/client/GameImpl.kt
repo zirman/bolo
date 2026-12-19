@@ -17,8 +17,8 @@ import common.bmap.Bmap
 import common.bmap.BmapCode
 import common.bmap.Entity
 import common.bmap.TerrainTile
-import common.bmap.WORLD_HEIGHT
-import common.bmap.WORLD_WIDTH
+import common.bmap.MAP_HEIGHT
+import common.bmap.MAP_WIDTH
 import common.frame.FrameClient
 import common.frame.FrameServer
 import common.frame.Owner
@@ -491,7 +491,7 @@ class GameImpl(
             // builder actions
             is MouseEvent.Up -> {
                 fun Int.toRow(): Int {
-                    return (WORLD_WIDTH.toFloat() -
+                    return (MAP_WIDTH.toFloat() -
                             (((canvas.clientHeight.toFloat() / 2f) - this) * (devicePixelRatio / (zoomLevel * 16f))) -
                             center.y
                             ).toInt()
@@ -514,8 +514,8 @@ class GameImpl(
                 if (tank != null &&
                     downCol == col &&
                     downRow == row &&
-                    col in BORDER_WIDTH..<(WORLD_WIDTH - BORDER_WIDTH) &&
-                    row in BORDER_WIDTH..<(WORLD_HEIGHT - BORDER_WIDTH)
+                    col in BORDER_WIDTH..<(MAP_WIDTH - BORDER_WIDTH) &&
+                    row in BORDER_WIDTH..<(MAP_HEIGHT - BORDER_WIDTH)
                 ) {
                     if (tank.hasBuilder) {
                         control.builderMode.tryBuilderAction(tank, col, row)?.run {

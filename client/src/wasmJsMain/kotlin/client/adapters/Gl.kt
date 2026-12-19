@@ -2,7 +2,7 @@
 
 package client.adapters
 
-import common.bmap.WORLD_HEIGHT
+import common.bmap.MAP_HEIGHT
 import client.Sprite
 import client.SpriteInstance
 import common.SPRITE_SHEET_HEIGHT
@@ -50,7 +50,7 @@ fun spriteToBuffer(sprites: List<SpriteInstance>): Triple<Float32Array, Float32A
 
     for (i in sprites.indices) {
         val x: Float = sprites[i].x
-        val y: Float = WORLD_HEIGHT.toFloat() - sprites[i].y
+        val y: Float = MAP_HEIGHT.toFloat() - sprites[i].y
         val sprite: Sprite = sprites[i].sprite
 
         val s: Float = ((sprite.int.toFloat().mod(SPRITE_SHEET_WIDTH.toFloat())) / SPRITE_SHEET_WIDTH.toFloat())

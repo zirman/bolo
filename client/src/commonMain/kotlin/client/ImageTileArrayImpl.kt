@@ -12,8 +12,8 @@ import client.bmap.toTypeTile
 import common.bmap.BORDER_WIDTH
 import common.bmap.Bmap
 import common.bmap.TypeTile
-import common.bmap.WORLD_HEIGHT
-import common.bmap.WORLD_WIDTH
+import common.bmap.MAP_HEIGHT
+import common.bmap.MAP_WIDTH
 import common.bmap.ind
 import common.frame.Owner
 
@@ -23,7 +23,7 @@ class ImageTileArrayImpl(
     private val imageTiles: Uint8ArrayAdapter,
 ) : ImageTileArray {
     override fun getTypeTile(col: Int, row: Int): TypeTile =
-        if (col < 0 || col >= WORLD_WIDTH || row < 0 || row >= WORLD_HEIGHT) TypeTile.SeaMined
+        if (col < 0 || col >= MAP_WIDTH || row < 0 || row >= MAP_HEIGHT) TypeTile.SeaMined
         else TypeTile.entries[tiles[ind(col, row)].toInt()]
 
     override fun update(col: Int, row: Int) {
@@ -52,9 +52,9 @@ class ImageTileArrayImpl(
             }
 
             if (col >= BORDER_WIDTH &&
-                col < WORLD_WIDTH - BORDER_WIDTH &&
+                col < MAP_WIDTH - BORDER_WIDTH &&
                 row >= BORDER_WIDTH &&
-                row < WORLD_HEIGHT - BORDER_WIDTH
+                row < MAP_HEIGHT - BORDER_WIDTH
             ) {
                 tiles[ind(col, row)] = bmap[col, row].toTypeTile().ordinal.toUByte()
             }
@@ -69,10 +69,10 @@ class ImageTileArrayImpl(
 
     override val uint8Array: Any get() = imageTiles.uint8Array
 
-    private val tiles: UByteArray = UByteArray(WORLD_WIDTH * WORLD_HEIGHT)
+    private val tiles: UByteArray = UByteArray(MAP_WIDTH * MAP_HEIGHT)
         .also { tiles ->
-            for (row in 0..<WORLD_HEIGHT) {
-                for (col in 0..<WORLD_WIDTH) {
+            for (row in 0..<MAP_HEIGHT) {
+                for (col in 0..<MAP_WIDTH) {
                     tiles[ind(col, row)] = bmap[col, row].toTypeTile().ordinal.toUByte()
                 }
             }
@@ -617,8 +617,8 @@ class ImageTileArrayImpl(
     }
 
     init {
-        for (rowIndex in 0..<WORLD_HEIGHT) {
-            for (columnIndex in 0..<WORLD_WIDTH) {
+        for (rowIndex in 0..<MAP_HEIGHT) {
+            for (columnIndex in 0..<MAP_WIDTH) {
                 imageTiles[ind(columnIndex, rowIndex)] = mapImage(columnIndex, rowIndex).index.toUByte()
             }
         }

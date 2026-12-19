@@ -15,7 +15,7 @@ import common.bmap.Base
 import common.bmap.Entity
 import common.bmap.StartInfo
 import common.bmap.TerrainTile
-import common.bmap.WORLD_HEIGHT
+import common.bmap.MAP_HEIGHT
 import common.bmap.isSolid
 import common.frame.FrameClient
 import common.getMaxAngularVelocity
@@ -104,7 +104,7 @@ class TankImpl(
     private var refuelingTime: Float = 0f
 
     init {
-        center = V2.create(x = start.col.toFloat() + .5f, y = WORLD_HEIGHT - (start.row.toFloat() + .5f))
+        center = V2.create(x = start.col.toFloat() + .5f, y = MAP_HEIGHT - (start.row.toFloat() + .5f))
         setArmorStatusBar(armor.toFloat() / TANK_ARMOR_MAX)
         setShellsStatusBar(shells.toFloat() / TANK_SHELLS_MAX)
         setMinesStatusBar(mines.toFloat() / TANK_MINES_MAX)

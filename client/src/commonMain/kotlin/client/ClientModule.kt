@@ -5,8 +5,8 @@ import client.adapters.RTCPeerConnectionAdapter
 import client.adapters.WebGlRenderingContextAdapter
 import client.adapters.WindowAdapter
 import common.bmap.Bmap
-import common.bmap.WORLD_HEIGHT
-import common.bmap.WORLD_WIDTH
+import common.bmap.MAP_HEIGHT
+import common.bmap.MAP_WIDTH
 import common.frame.Owner
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.BindingContainer
@@ -117,7 +117,7 @@ interface ClientModule {
         ): ImageTileArray = ImageTileArrayImpl(
             bmap = bmap,
             owner = owner,
-            imageTiles = uint8ArrayAdapterFactory(WORLD_WIDTH * WORLD_HEIGHT),
+            imageTiles = uint8ArrayAdapterFactory(MAP_WIDTH * MAP_HEIGHT),
         )
 
         @SingleIn(AppScope::class)

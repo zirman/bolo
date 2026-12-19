@@ -13,8 +13,8 @@ import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
 import kotlin.math.min
 
-const val WORLD_WIDTH: Int = 256
-const val WORLD_HEIGHT: Int = 256
+const val MAP_WIDTH: Int = 256
+const val MAP_HEIGHT: Int = 256
 const val BORDER_WIDTH: Int = 16
 
 enum class TerrainTile {
@@ -50,24 +50,24 @@ enum class TerrainTile {
     GrassMined,
 }
 
-fun ind(col: Int, row: Int): Int = (WORLD_WIDTH * row) + col
+fun ind(col: Int, row: Int): Int = (MAP_WIDTH * row) + col
 
 class Bmap(
     val pills: Array<Pill>,
     val bases: Array<Base>,
     val starts: Array<StartInfo>,
 ) {
-    private val terrain = UByteArray(WORLD_WIDTH * WORLD_HEIGHT).apply {
-        for (y in 0..<WORLD_HEIGHT) {
-            for (x in 0..<WORLD_WIDTH) {
+    private val terrain = UByteArray(MAP_WIDTH * MAP_HEIGHT).apply {
+        for (y in 0..<MAP_HEIGHT) {
+            for (x in 0..<MAP_WIDTH) {
                 this[ind(x, y)] = defaultTerrain(x, y).ordinal.toUByte()
             }
         }
     }
 
     operator fun get(col: Int, row: Int): TerrainTile =
-        if (col in BORDER_WIDTH..<WORLD_WIDTH - BORDER_WIDTH &&
-            row in BORDER_WIDTH..<WORLD_HEIGHT - BORDER_WIDTH
+        if (col in BORDER_WIDTH..<MAP_WIDTH - BORDER_WIDTH &&
+            row in BORDER_WIDTH..<MAP_HEIGHT - BORDER_WIDTH
         ) {
             TerrainTile.entries[terrain[ind(col, row)].toInt()]
         } else {
@@ -75,8 +75,8 @@ class Bmap(
         }
 
     operator fun set(col: Int, row: Int, t: TerrainTile) {
-        if (col in BORDER_WIDTH..<WORLD_WIDTH - BORDER_WIDTH &&
-            row in BORDER_WIDTH..<WORLD_HEIGHT - BORDER_WIDTH
+        if (col in BORDER_WIDTH..<MAP_WIDTH - BORDER_WIDTH &&
+            row in BORDER_WIDTH..<MAP_HEIGHT - BORDER_WIDTH
         ) {
             terrain[ind(col, row)] = t.ordinal.toUByte()
         }
@@ -401,15 +401,15 @@ fun nibbleToTerrain(nibble: Int): TerrainTile = when (nibble) {
 fun defaultTerrain(col: Int, row: Int): TerrainTile =
     if (col < BORDER_WIDTH ||
         row < BORDER_WIDTH ||
-        col >= WORLD_WIDTH - BORDER_WIDTH ||
-        row >= WORLD_HEIGHT - BORDER_WIDTH
+        col >= MAP_WIDTH - BORDER_WIDTH ||
+        row >= MAP_HEIGHT - BORDER_WIDTH
     ) TerrainTile.SeaMined
     else TerrainTile.Sea
 
 @SingleIn(AppScope::class)
 @Inject
 class BmapCode {
-    private val code = UByteArray(WORLD_WIDTH * WORLD_HEIGHT)
+    private val code = UByteArray(MAP_WIDTH * MAP_HEIGHT)
 
     operator fun get(col: Int, row: Int): Int = code[ind(col, row)].toInt()
 
