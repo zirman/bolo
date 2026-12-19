@@ -45,11 +45,9 @@ class ShellImpl(
             val delta = timer.coerceIn(0f, tick.delta)
             position = position.add(direction.scale((SHELL_VEL * delta)))
             timer -= delta
-
             val col: Int = position.x.toInt()
             val row: Int = position.y.toInt()
             val entity = bmap.getEntity(col, row)
-
             if ((fromBoat && entity.isShore(owner.int)) || entity.isShellable(owner.int)) {
                 when (entity) {
                     is Entity.Pill -> {

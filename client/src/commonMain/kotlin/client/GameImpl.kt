@@ -549,6 +549,7 @@ class GameImpl(
         }
 
         BuilderMode.Road -> when (bmap[col, row]) {
+            TerrainTile.River,
             TerrainTile.Grass0,
             TerrainTile.Grass1,
             TerrainTile.Grass2,
