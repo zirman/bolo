@@ -11,6 +11,9 @@ plugins {
     alias(libs.plugins.metro)
 }
 java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
     targetCompatibility = JavaVersion.VERSION_21
 }
 kotlin {

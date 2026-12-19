@@ -7,6 +7,9 @@ plugins {
 group = "dev.robch.bolo"
 version = "1.0-SNAPSHOT"
 java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
     targetCompatibility = JavaVersion.VERSION_21
 }
 kotlin {

@@ -1,6 +1,3 @@
-@file:OptIn(ExperimentalWasmDsl::class)
-
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.targets.js.webpack.KotlinWebpackConfig
 
@@ -11,6 +8,9 @@ plugins {
     alias(libs.plugins.metro)
 }
 java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
     targetCompatibility = JavaVersion.VERSION_21
 }
 kotlin {

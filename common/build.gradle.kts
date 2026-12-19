@@ -1,6 +1,3 @@
-@file:OptIn(ExperimentalWasmDsl::class)
-
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -10,6 +7,9 @@ plugins {
     alias(libs.plugins.metro)
 }
 java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
     targetCompatibility = JavaVersion.VERSION_21
 }
 kotlin {
