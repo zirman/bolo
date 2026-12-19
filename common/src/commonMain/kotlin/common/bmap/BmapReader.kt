@@ -66,14 +66,17 @@ class Bmap(
     }
 
     operator fun get(col: Int, row: Int): TerrainTile =
-        if (col < BORDER_WIDTH || col >= WORLD_WIDTH || row < 0 || row >= WORLD_HEIGHT) TerrainTile.SeaMined
-        else TerrainTile.entries[terrain[ind(col, row)].toInt()]
+        if (col in BORDER_WIDTH..<WORLD_WIDTH - BORDER_WIDTH &&
+            row in BORDER_WIDTH..<WORLD_HEIGHT - BORDER_WIDTH
+        ) {
+            TerrainTile.entries[terrain[ind(col, row)].toInt()]
+        } else {
+            TerrainTile.SeaMined
+        }
 
     operator fun set(col: Int, row: Int, t: TerrainTile) {
-        if (col >= BORDER_WIDTH &&
-            col < WORLD_WIDTH - BORDER_WIDTH &&
-            row >= BORDER_WIDTH &&
-            row < WORLD_HEIGHT - BORDER_WIDTH
+        if (col in BORDER_WIDTH..<WORLD_WIDTH - BORDER_WIDTH &&
+            row in BORDER_WIDTH..<WORLD_HEIGHT - BORDER_WIDTH
         ) {
             terrain[ind(col, row)] = t.ordinal.toUByte()
         }

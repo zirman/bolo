@@ -1,5 +1,6 @@
 package client
 
+import client.BuildResult.Success
 import client.adapters.HTMLCanvasElementAdapter
 import client.adapters.RTCPeerConnectionAdapter
 import client.math.M4
@@ -27,6 +28,7 @@ import dev.zacsweers.metro.Provider
 import dev.zacsweers.metro.SingleIn
 import io.ktor.websocket.Frame
 import io.ktor.websocket.readBytes
+import kotlin.math.min
 import kotlinx.coroutines.CoroutineName
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
@@ -43,7 +45,6 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.protobuf.ProtoBuf
-import kotlin.math.min
 
 @Suppress("LongParameterList", "TooManyFunctions", "LargeClass")
 @SingleIn(GameScope::class)
@@ -325,6 +326,19 @@ class GameImpl(
         FrameClient
             .TerrainDamage(
                 code = bmapCode[col, row],
+                col = col,
+                row = row,
+            )
+            .toFrame()
+            .run { outgoing.trySend(this).getOrThrow() }
+    }
+
+    override fun dropBoat(col: Int, row: Int) {
+        bmap[col, row] = TerrainTile.Boat
+        tileArray.update(col, row)
+
+        FrameClient
+            .DropBoat(
                 col = col,
                 row = row,
             )
@@ -787,11 +801,10 @@ class GameImpl(
                                     val localDescription = peerConnection.createAnswer()
                                     peerConnection.setLocalDescription(localDescription)
 
-                                    FrameClient.Signal
-                                        .Answer(
-                                            owner = frameServer.from,
-                                            sessionDescription = peerConnection.localDescription!!,
-                                        )
+                                    FrameClient.Signal.Answer(
+                                        owner = frameServer.from,
+                                        sessionDescription = peerConnection.localDescription!!,
+                                    )
                                         .toFrame()
                                         .run { outgoing.send(this) }
                                 }
@@ -817,8 +830,19 @@ class GameImpl(
                             tileArray.update(frameServer.col, frameServer.row)
                         }
 
+                        is FrameServer.SetTerrain -> {
+                            bmap[frameServer.col, frameServer.row] = frameServer.terrain
+                            bmapCode.inc(frameServer.col, frameServer.row)
+                            tileArray.update(frameServer.col, frameServer.row)
+                        }
+
+                        is FrameServer.IncTerrain -> {
+                            bmapCode.inc(frameServer.col, frameServer.row)
+                            tileArray.update(frameServer.col, frameServer.row)
+                        }
+
                         is FrameServer.TerrainBuildSuccess -> {
-                            buildQueue.removeAt(0)(BuildResult.Success(frameServer.material))
+                            buildQueue.removeAt(0)(Success(frameServer.material))
                         }
 
                         is FrameServer.TerrainBuildFailed -> {
@@ -830,7 +854,7 @@ class GameImpl(
                         }
 
                         is FrameServer.MinePlaceSuccess -> {
-                            buildQueue.removeAt(0)(BuildResult.Success(0))
+                            buildQueue.removeAt(0)(Success(0))
                         }
 
                         is FrameServer.MinePlaceFailed -> {
@@ -843,7 +867,7 @@ class GameImpl(
 
                         is FrameServer.PillPlacementSuccess -> {
                             //frameServer.material
-                            buildQueue.removeAt(0)(BuildResult.Success(0))
+                            buildQueue.removeAt(0)(Success(0))
                         }
 
                         is FrameServer.PillPlacementFailed -> {
@@ -855,7 +879,7 @@ class GameImpl(
                         }
 
                         is FrameServer.PillRepairSuccess -> {
-                            buildQueue.removeAt(0)(BuildResult.Success(frameServer.material))
+                            buildQueue.removeAt(0)(Success(frameServer.material))
                         }
 
                         is FrameServer.PillRepairFailed -> {

@@ -354,14 +354,12 @@ class TankImpl(
     private fun TerrainKernel.boatLogic() {
         val col: Int = position.x.toInt()
         val row: Int = position.y.toInt()
-
         if (col != onCol || row != onRow) {
             if (onBoat) {
                 if (bmap[col, row].isDrivable()) {
                     onBoat = false
-
                     if (onTerrain == TerrainTile.River) {
-                        // TODO: drop boat
+                        dropBoat(onCol, onRow)
                     }
                 } else if (bmap[col, row] == TerrainTile.Boat) {
                     terrainDamage(col, row)

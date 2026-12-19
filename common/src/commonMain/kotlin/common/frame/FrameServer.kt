@@ -35,6 +35,27 @@ sealed interface FrameServer {
         val row: Int,
     ) : FrameServer
 
+//    @Serializable
+//    data class DropBoat(
+//        val col: Int,
+//        val row: Int,
+//    ) : FrameServer
+
+    // Increments the code at terrain to keep all clients synchronized
+    @Serializable
+    data class IncTerrain(
+        val col: Int,
+        val row: Int,
+    ) : FrameServer
+
+    // Set terrain and increment
+    @Serializable
+    data class SetTerrain(
+        val terrain: TerrainTile,
+        val col: Int,
+        val row: Int,
+    ) : FrameServer
+
     @Serializable
     data class TerrainBuildSuccess(val material: Int) : FrameServer
 

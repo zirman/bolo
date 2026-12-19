@@ -37,6 +37,12 @@ sealed interface FrameClient {
     ) : FrameClient
 
     @Serializable
+    data class DropBoat(
+        val col: Int,
+        val row: Int,
+    ) : FrameClient
+
+    @Serializable
     data class TerrainMine(
         val col: Int,
         val row: Int,

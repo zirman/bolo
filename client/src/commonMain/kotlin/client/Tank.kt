@@ -2,8 +2,6 @@ package client
 
 import client.math.V2
 
-data class NextBuilderMission(val builderMode: BuilderMode, val col: Int, val row: Int)
-
 interface Tank : GameProcess {
     val position: V2
     val bearing: Float

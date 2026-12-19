@@ -63,7 +63,7 @@ class BoloServer(
                     .toByteArray()
                     .plus(bmap.toExtra(owner.int).toByteArray())
                     .sendTo(session)
-                clients.forEach { (callee) ->
+                clients.forEach { [callee] ->
                     if (callee != owner) {
                         FrameServer.Signal
                             .NewPeer(callee)
@@ -152,6 +152,10 @@ class BoloServer(
             is FrameClient.Position -> {
                 handlePosition(owner, frameClient)
             }
+
+            is FrameClient.DropBoat -> {
+                handleDropBoat(frameClient)
+            }
         }
     }
 
@@ -189,7 +193,7 @@ class BoloServer(
                 )
                 .toByteArray()
 
-            clients.forEach { (_, client) ->
+            clients.forEach { [_, client] ->
                 serverFrame.sendTo(client)
             }
             FrameServer.TerrainBuildMined.toByteArray().sendTo(this)
@@ -216,7 +220,7 @@ class BoloServer(
                         row = frameClient.row,
                     )
                     .toByteArray()
-                clients.forEach { (_, client) ->
+                clients.forEach { [_, client] ->
                     if (client != this@handleTerrainBuild) {
                         serverFrame.sendTo(client)
                     }
@@ -230,6 +234,44 @@ class BoloServer(
         }
     }
 
+    private fun DefaultWebSocketServerSession.handleDropBoat(frameClient: FrameClient.DropBoat) {
+        val terrainTile = bmap[frameClient.col, frameClient.row]
+        if (terrainTile.isMined()) {
+            // TODO: blow up terrain
+        } else if (bmap[frameClient.col, frameClient.row] == TerrainTile.River) {
+            bmap[frameClient.col, frameClient.row] = TerrainTile.Boat
+            bmapCode.inc(frameClient.col, frameClient.row)
+            val serverFrame = FrameServer
+                .SetTerrain(terrain = TerrainTile.Boat, col = frameClient.col, row = frameClient.row)
+                .toByteArray()
+            clients.forEach { [_, client] ->
+                if (client != this@handleDropBoat) {
+                    serverFrame.sendTo(client)
+                }
+            }
+        } else {
+            val serverFrame = FrameServer.IncTerrain(
+                col = frameClient.col,
+                row = frameClient.row,
+            )
+                .toByteArray()
+            clients.forEach { [_, client] ->
+                if (client == this@handleDropBoat) {
+                    FrameServer
+                        .SetTerrain(
+                            terrain = bmap[frameClient.col, frameClient.row],
+                            col = frameClient.col,
+                            row = frameClient.row,
+                        )
+                        .toByteArray()
+                        .sendTo(client)
+                } else {
+                    serverFrame.sendTo(client)
+                }
+            }
+        }
+    }
+
     private fun DefaultWebSocketServerSession.handleTerrainDamage(frameClient: FrameClient.TerrainDamage) {
         bmap.damage(frameClient.col, frameClient.row)
         val codeMatches = bmapCode[frameClient.col, frameClient.row] == frameClient.code
@@ -239,7 +281,7 @@ class BoloServer(
                 row = frameClient.row,
             )
             .toByteArray()
-        clients.forEach { (_, client) ->
+        clients.forEach { [_, client] ->
             if (client != this@handleTerrainDamage || codeMatches.not()) {
                 serverFrame.sendTo(client)
             }
@@ -254,7 +296,7 @@ class BoloServer(
             val serverFrame = FrameServer
                 .TerrainMine(col = frameClient.col, row = frameClient.row)
                 .toByteArray()
-            clients.forEach { (_, client) ->
+            clients.forEach { [_, client] ->
                 if (client != this@handleTerrainMine) {
                     serverFrame.sendTo(client)
                 }
@@ -274,7 +316,7 @@ class BoloServer(
             .BaseDamage(index = frameClient.index)
             .toByteArray()
 
-        clients.forEach { (_, client) ->
+        clients.forEach { [_, client] ->
             if (client != this@handleBaseDamage || base.code != frameClient.code) {
                 serverFrame.sendTo(client)
             }
@@ -292,7 +334,7 @@ class BoloServer(
             val serverFrame = FrameServer
                 .PillDamage(index = frameClient.index)
                 .toByteArray()
-            clients.forEach { (_, client) ->
+            clients.forEach { [_, client] ->
                 if (client != this@handlePillDamage || pill.code != frameClient.code) {
                     serverFrame.sendTo(client)
                 }
@@ -322,7 +364,7 @@ class BoloServer(
                     armor = pill.armor,
                 )
                 .toByteArray()
-            clients.forEach { (_, client) ->
+            clients.forEach { [_, client] ->
                 if (client != this@handlePillRepair) {
                     serverFrame.sendTo(client)
                 }
@@ -354,7 +396,7 @@ class BoloServer(
                     row = pill.row,
                 )
                 .toByteArray()
-            clients.forEach { (_, client) ->
+            clients.forEach { [_, client] ->
                 if (client != this@handlePillPlacement) {
                     serverFrame.sendTo(client)
                 }
@@ -392,7 +434,7 @@ class BoloServer(
                     )
                     .toByteArray()
 
-                clients.forEach { (_, client) ->
+                clients.forEach { [_, client] ->
                     serverFrame.sendTo(client)
                 }
             }
@@ -423,7 +465,7 @@ class BoloServer(
                     )
                     .toByteArray()
 
-                clients.forEach { (_, client) ->
+                clients.forEach { [_, client] ->
                     serverFrame.sendTo(client)
                 }
             }
@@ -440,7 +482,7 @@ class BoloServer(
                 )
                 .toByteArray()
 
-            clients.forEach { (_, client) ->
+            clients.forEach { [_, client] ->
                 serverFrame.sendTo(client)
             }
         }
@@ -468,7 +510,7 @@ class BoloServer(
                     )
                     .toByteArray()
 
-                clients.forEach { (_, client) ->
+                clients.forEach { [_, client] ->
                     frameServer.sendTo(client)
                 }
             }
@@ -489,7 +531,7 @@ class BoloServer(
                     )
                     .toByteArray()
 
-                clients.forEach { (_, client) ->
+                clients.forEach { [_, client] ->
                     frameServer.sendTo(client)
                 }
             }
@@ -499,7 +541,7 @@ class BoloServer(
             .Disconnect(from = this)
             .toByteArray()
 
-        clients.forEach { (_, client) ->
+        clients.forEach { [_, client] ->
             disconnectSignal.sendTo(client)
         }
 
