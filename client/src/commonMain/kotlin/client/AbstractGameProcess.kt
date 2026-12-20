@@ -7,7 +7,6 @@ abstract class AbstractGameProcess : GameProcess {
         while (true) {
             val tick = next()
             totalDelta += tick.delta
-
             if (totalDelta >= time) {
                 return tick
             }

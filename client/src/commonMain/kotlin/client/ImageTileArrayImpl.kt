@@ -222,7 +222,7 @@ class ImageTileArrayImpl(
                         getTypeTile(col - 1, row).isWaterLikeToLandTile()
                             .or(getTypeTile(col + 1, row).isWaterLikeToLandTile().shl(1))
                     ) {
-                        3 -> ImageTile.Road10
+                        3 -> ImageTile.Road28
                         else -> ImageTile.Road22
                     }
 
