@@ -15,9 +15,9 @@ sealed interface ConsumerScope<T> {
     suspend fun next(): T
 }
 
-interface Consumer<T> {
+interface Consumer<in T> {
     val done: Boolean
-    fun yield(input: T)
+    fun consume(input: T)
     fun finish(input: Throwable)
 }
 
@@ -41,7 +41,7 @@ class ConsumerImpl<T> internal constructor() : ConsumerScope<T>, Consumer<T>, Co
         result.getOrThrow()
     }
 
-    override fun yield(input: T) {
+    override fun consume(input: T) {
         if (done) error("called yield() on a completed Consumer")
         nextStep.resume(input)
     }

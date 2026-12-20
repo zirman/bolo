@@ -32,7 +32,7 @@ import common.bmap.TerrainTile.WallDamaged1
 import common.bmap.TerrainTile.WallDamaged2
 import common.bmap.TerrainTile.WallDamaged3
 
-fun isWater(terrain: TerrainTile): Boolean = when (terrain) {
+fun TerrainTile.isWater(): Boolean = when (this) {
     Sea,
     River,
     Boat,
@@ -292,8 +292,14 @@ fun TerrainTile.isTreeGrowable(): Boolean = when (this) {
     Grass0,
     Grass1,
     Grass2,
-    Grass3,
-        -> true
+    Grass3 -> true
+
+    else -> false
+}
+
+fun TerrainTile.isForest(): Boolean = when (this) {
+    Tree,
+    TreeMined -> true
 
     else -> false
 }

@@ -1,6 +1,5 @@
 package client
 
-import client.BuildResult.Success
 import client.adapters.HTMLCanvasElementAdapter
 import client.adapters.RTCPeerConnectionAdapter
 import client.math.M4
@@ -16,9 +15,9 @@ import common.bmap.BORDER_WIDTH
 import common.bmap.Bmap
 import common.bmap.BmapCode
 import common.bmap.Entity
-import common.bmap.TerrainTile
 import common.bmap.MAP_HEIGHT
 import common.bmap.MAP_WIDTH
+import common.bmap.TerrainTile
 import common.frame.FrameClient
 import common.frame.FrameServer
 import common.frame.Owner
@@ -75,6 +74,7 @@ class GameImpl(
     private val builder: Builder? get() = gameProcesses.filterIsInstance<Builder>().firstOrNull()
     private val shells: List<Shell> get() = gameProcesses.filterIsInstance<Shell>()
     private val parachutes: List<Parachute> get() = gameProcesses.filterIsInstance<Parachute>()
+    private val explosions: List<Explosion> get() = gameProcesses.filterIsInstance<Explosion>()
 
     private val gameProcesses: MutableList<GameProcess> = mutableListOf(LogicGameProcess {
         // creates tank on first frame
@@ -306,6 +306,21 @@ class GameImpl(
                 ).let { add(it) }
             }
 
+            for (explosion in explosions) {
+                SpriteInstance(
+                    x = explosion.position.x,
+                    y = explosion.position.y,
+                    sprite = when (((1f - (explosion.timer / (ExplosionImpl.EXPLOSION_SEC.inWholeMilliseconds.toFloat() / 1000))) * 6).toInt()) {
+                        0 -> Sprite.Explosion0
+                        1 -> Sprite.Explosion1
+                        2 -> Sprite.Explosion2
+                        3 -> Sprite.Explosion3
+                        4 -> Sprite.Explosion4
+                        else -> Sprite.Explosion5
+                    },
+                ).let { add(it) }
+            }
+
             for (parachute in parachutes) {
                 SpriteInstance(
                     x = parachute.position.x,
@@ -440,7 +455,7 @@ class GameImpl(
     private fun Tick.stepGameProcesses() {
         for (gameProcess in this) {
             if (gameProcess.consumer.done.not()) {
-                gameProcess.consumer.yield(this)
+                gameProcess.consumer.consume(this)
             }
         }
     }
@@ -843,7 +858,7 @@ class GameImpl(
                         }
 
                         is FrameServer.TerrainBuildSuccess -> {
-                            buildQueue.removeAt(0)(Success(frameServer.material))
+                            buildQueue.removeAt(0)(BuildResult.Success(frameServer.material))
                         }
 
                         is FrameServer.TerrainBuildFailed -> {
@@ -855,7 +870,7 @@ class GameImpl(
                         }
 
                         is FrameServer.MinePlaceSuccess -> {
-                            buildQueue.removeAt(0)(Success(0))
+                            buildQueue.removeAt(0)(BuildResult.Success(0))
                         }
 
                         is FrameServer.MinePlaceFailed -> {
@@ -868,7 +883,7 @@ class GameImpl(
 
                         is FrameServer.PillPlacementSuccess -> {
                             //frameServer.material
-                            buildQueue.removeAt(0)(Success(0))
+                            buildQueue.removeAt(0)(BuildResult.Success(0))
                         }
 
                         is FrameServer.PillPlacementFailed -> {
@@ -880,7 +895,7 @@ class GameImpl(
                         }
 
                         is FrameServer.PillRepairSuccess -> {
-                            buildQueue.removeAt(0)(Success(frameServer.material))
+                            buildQueue.removeAt(0)(BuildResult.Success(frameServer.material))
                         }
 
                         is FrameServer.PillRepairFailed -> {
