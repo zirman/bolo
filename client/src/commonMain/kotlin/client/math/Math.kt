@@ -3,12 +3,13 @@
 package client.math
 
 import kotlin.math.PI
+import kotlin.math.TAU
 import kotlin.math.cos
 import kotlin.math.sin
 
 inline val Float.Companion.degreesInTau: Float get() = 360f
 inline val Float.Companion.pi: Float get() = PI.toFloat()
-inline val Float.Companion.tau: Float get() = pi * 2
+inline val Float.Companion.tau: Float get() = TAU.toFloat()
 inline val Float.toDegrees: Float get() = this * (Float.degreesInTau / Float.tau)
 inline val Float.toRadians: Float get() = this * (Float.tau / Float.degreesInTau)
 inline val Float.squared: Float get() = this * this
@@ -22,6 +23,6 @@ fun mulV3(r: FloatArray, ri: Int, v: FloatArray, vi: Int, s: Float) {
 
 inline val Double.Companion.degreesInTau: Double get() = 360.0
 inline val Double.Companion.pi: Double get() = PI
-inline val Double.Companion.tau: Double get() = pi * 2
+inline val Double.Companion.tau: Double get() = TAU
 inline val Double.toDegrees: Double get() = this * (Double.degreesInTau / Double.tau)
 inline val Double.toRadians: Double get() = this * (Double.tau / Double.degreesInTau)

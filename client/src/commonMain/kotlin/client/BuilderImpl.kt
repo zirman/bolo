@@ -161,7 +161,7 @@ class BuilderImpl(
         }
 
     private suspend inline fun ConsumerScope<Tick>.general(build: suspend ConsumerScope<Tick>.() -> BuildTask): Tick {
-        val (tick, timeDelta, buildResult) = build()
+        (val tick, val delta, val buildResult) = build()
         when (buildResult) {
             is BuildResult.Success -> {
                 material = buildResult.material
@@ -177,7 +177,7 @@ class BuilderImpl(
                 throw BuilderKilled(tick)
             }
         }
-        return wait((BUILD_TIME - timeDelta).coerceAtLeast(0f))
+        return wait((BUILD_TIME - delta).coerceAtLeast(0f))
     }
 
     override val consumer: Consumer<Tick> = consumer {

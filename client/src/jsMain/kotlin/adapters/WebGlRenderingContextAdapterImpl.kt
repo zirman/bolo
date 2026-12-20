@@ -405,7 +405,7 @@ class WebGlRenderingContextAdapterImpl(
         val elementBuffer = createBuffer().assertNotNull("createBuffer() failed")
 
         fun(clipMatrix: M4, sprites: List<SpriteInstance>) {
-            val (vertex, coordinate, element) = spriteToBuffer(sprites)
+            val [vertex, coordinate, element] = spriteToBuffer(sprites)
             useProgram(program)
             enable(BLEND)
 

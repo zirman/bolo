@@ -51,7 +51,7 @@ class HTMLCanvasElementAdapterImpl(private val canvas: HTMLCanvasElement) : HTML
 
     override fun setOnmousedown(callback: (buttons: Short, x: Int, y: Int) -> Boolean) {
         canvas.onmousedown = { event ->
-            val (x, y) = event.toCanvasCoordinates()
+            (val x, val y) = event.toCanvasCoordinates()
 
             if (callback(event.buttons, x, y)) {
                 event.preventDefault()
@@ -61,7 +61,7 @@ class HTMLCanvasElementAdapterImpl(private val canvas: HTMLCanvasElement) : HTML
 
     override fun setOnmousemove(callback: (buttons: Short, Int, Int) -> Boolean) {
         canvas.onmousemove = { event ->
-            val (x, y) = event.toCanvasCoordinates()
+            val [x, y] = event.toCanvasCoordinates()
 
             if (callback(event.buttons, x, y)) {
                 event.preventDefault()
@@ -71,7 +71,7 @@ class HTMLCanvasElementAdapterImpl(private val canvas: HTMLCanvasElement) : HTML
 
     override fun setOnmouseup(callback: (button: Short, Int, Int) -> Boolean) {
         canvas.onmouseup = { event ->
-            val (x, y) = event.toCanvasCoordinates()
+            val [x, y] = event.toCanvasCoordinates()
 
             if (callback(event.button, x, y)) {
                 event.preventDefault()
